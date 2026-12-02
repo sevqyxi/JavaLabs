@@ -18,7 +18,7 @@ public class Main {
                     }
                     return true;
                 })
-                .toArray(String[]::new);
+                .toArray(size -> new String[size]);
 
         System.out.println(Arrays.toString(result));
     }
