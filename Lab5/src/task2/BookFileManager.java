@@ -6,19 +6,20 @@ import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 
-// Уся робота з файлами: збереження і читання масиву книг
 public class BookFileManager {
 
-    // Масив записується цілком одним об'єктом (серіалізація за замовчуванням)
     public void save(Book[] books, String path) throws IOException {
-        try (ObjectOutputStream out = new ObjectOutputStream(new FileOutputStream(path))) {
+        try (FileOutputStream file = new FileOutputStream(path);
+             ObjectOutputStream out = new ObjectOutputStream(file)) {
+
             out.writeObject(books);
         }
     }
 
-    // ClassCastException виникне, якщо у файлі збережено не масив книг
     public Book[] load(String path) throws IOException, ClassNotFoundException {
-        try (ObjectInputStream in = new ObjectInputStream(new FileInputStream(path))) {
+        try (FileInputStream file = new FileInputStream(path);
+             ObjectInputStream in = new ObjectInputStream(file)) {
+
             return (Book[]) in.readObject();
         }
     }

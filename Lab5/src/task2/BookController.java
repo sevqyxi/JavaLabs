@@ -9,7 +9,6 @@ public class BookController {
     private final BookView view;
     private final BookFileManager fileManager = new BookFileManager();
 
-    // Стає true, коли користувач закрив введення (Ctrl+D), тоді програма завершується
     private boolean inputEnded = false;
 
     public BookController(BookModel model, BookView view) {
@@ -54,38 +53,32 @@ public class BookController {
         view.showMessage("\nВведення закінчилось, програму закрито.");
     }
 
-    // Читає ціле число від min до max. Поки введення некоректне, просить повторити.
     private int readNumber(int min, int max) {
         while (true) {
             String input = view.readLine();
+
             if (input == null) {
                 inputEnded = true;
                 return -1;
             }
 
-            String text = input.trim();
-            if (text.isEmpty()) {
-                view.showMessage("Ви нічого не ввели.");
-            } else {
-                try {
-                    int number = Integer.parseInt(text);
-                    if (number >= min && number <= max) {
-                        return number;
-                    }
-                    view.showMessage("Варіанту " + number + " немає. Потрібне число від " + min + " до " + max + ".");
-                } catch (NumberFormatException e) {
-                    if (text.matches("[+-]?\\d+")) {
-                        view.showMessage("Занадто велике число.");
-                    } else {
-                        view.showMessage("\"" + text + "\" не є цілим числом.");
-                    }
+            try {
+                int number = Integer.parseInt(input.trim());
+
+                if (number >= min && number <= max) {
+                    return number;
                 }
+
+                view.showMessage("Число має бути від " + min + " до " + max);
+
+            } catch (NumberFormatException e) {
+                view.showMessage("Введіть ціле число");
             }
+
             view.showPrompt("Спробуйте ще раз: ");
         }
     }
 
-    // Читає непорожній рядок. Поки рядок порожній, просить повторити.
     private String readText(String prompt) {
         view.showPrompt(prompt);
         while (true) {
@@ -151,34 +144,30 @@ public class BookController {
         if (!hasBooks()) {
             return;
         }
-        String path = readText("Введіть шлях та ім'я файлу для збереження: ");
+
+        String path = readText("Введіть шлях до файлу: ");
         if (path == null) {
             return;
         }
         try {
             fileManager.save(model.getBooks(), path);
-            view.showMessage("Книги збережено у файл: " + path);
-        } catch (FileNotFoundException e) {
-            // Наприклад, вказаної папки не існує
-            view.showMessage("Неможливо створити файл за шляхом: " + path);
+            view.showMessage("Книги збережено");
         } catch (IOException e) {
-            view.showMessage("Помилка запису у файл: " + e.getMessage());
+            view.showMessage("Помилка запису: " + e.getMessage());
         }
     }
 
     private void loadFromFile() {
-        String path = readText("Введіть шлях та ім'я файлу для читання: ");
+        String path = readText("Введіть шлях до файлу: ");
         if (path == null) {
             return;
         }
         try {
             Book[] books = fileManager.load(path);
             model.setBooks(books);
-            view.showBooks("Книги, прочитані з файлу", model.getBooks());
-        } catch (FileNotFoundException e) {
-            view.showMessage("Файл не знайдено: " + path);
+            view.showBooks("Завантажені книги", model.getBooks());
         } catch (IOException | ClassNotFoundException | ClassCastException e) {
-            view.showMessage("Файл пошкоджено або він не містить збережених книг.");
+            view.showMessage("Помилка читання: " + e.getMessage());
         }
     }
 }

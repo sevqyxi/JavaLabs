@@ -2,7 +2,6 @@ package task2;
 
 import java.util.Comparator;
 
-// Порівнює книги за видавництвом, а якщо воно однакове — за назвою
 public class PublisherComparator implements Comparator<Book> {
 
     @Override

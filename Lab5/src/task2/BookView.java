@@ -19,7 +19,6 @@ public class BookView {
         System.out.print("Ваш вибір: ");
     }
 
-    // Повертає null, якщо введення закінчилось (наприклад, Ctrl+D)
     public String readLine() {
         if (!scanner.hasNextLine()) {
             return null;

@@ -1,9 +1,9 @@
+
 package task2;
 
 import java.io.Serializable;
 import java.time.Year;
 
-// Serializable дозволяє записувати об'єкти Book у файл через ObjectOutputStream
 public class Book implements Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -15,25 +15,24 @@ public class Book implements Serializable {
     private final int pages;
     private final double price;
 
-    // Якщо якесь значення некоректне, книга не створюється
     public Book(String title, String author, String publisher, int year, int pages, double price) {
         if (!isValidText(title)) {
-            throw new IllegalArgumentException("назва книги не може бути порожньою");
+            throw new IllegalArgumentException("Некоректна назва");
         }
         if (!isValidText(author)) {
-            throw new IllegalArgumentException("автор не може бути порожнім");
+            throw new IllegalArgumentException("Некоректний автор");
         }
         if (!isValidText(publisher)) {
-            throw new IllegalArgumentException("видавництво не може бути порожнім");
+            throw new IllegalArgumentException("Некоректне видавництво");
         }
         if (!isValidYear(year)) {
-            throw new IllegalArgumentException("некоректний рік видання: " + year);
+            throw new IllegalArgumentException("Некоректний рік");
         }
         if (pages <= 0) {
-            throw new IllegalArgumentException("кількість сторінок має бути більшою за 0: " + pages);
+            throw new IllegalArgumentException("Некоректна кількість сторінок");
         }
-        if (Double.isNaN(price) || Double.isInfinite(price) || price < 0) {
-            throw new IllegalArgumentException("некоректна ціна: " + price);
+        if (price < 0 || !Double.isFinite(price)) {
+            throw new IllegalArgumentException("Некоректна ціна");
         }
 
         this.title = title.trim();

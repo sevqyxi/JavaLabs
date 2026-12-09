@@ -10,8 +10,6 @@ public class BookModel {
         createBooks();
     }
 
-    // Видавництва і роки взято з перших англомовних видань.
-    // Кількість сторінок орієнтовна, ціни умовні.
     private void createBooks() {
         books = new Book[] {
                 new Book("Норвезький ліс", "Харукі Муракамі", "Vintage", 2000, 296, 420.00),
@@ -34,7 +32,6 @@ public class BookModel {
         return Arrays.copyOf(books, books.length);
     }
 
-    // Замінює поточний масив книгами, прочитаними з файлу
     public void setBooks(Book[] newBooks) {
         books = Arrays.copyOf(newBooks, newBooks.length);
     }
@@ -43,8 +40,6 @@ public class BookModel {
         return books.length == 0;
     }
 
-    // Пошук без урахування регістру і за частиною імені:
-    // "муракамі" знайде книги Харукі Муракамі
     public Book[] findByAuthor(String author) {
         String text = author.trim().toLowerCase();
         Book[] found = new Book[books.length];
@@ -83,7 +78,7 @@ public class BookModel {
         return Arrays.copyOf(found, count);
     }
 
-    // Сортуємо копію, щоб вихідний масив не змінювався
+
     public Book[] sortByPublisher() {
         Book[] sorted = Arrays.copyOf(books, books.length);
         Arrays.sort(sorted, new PublisherComparator());
