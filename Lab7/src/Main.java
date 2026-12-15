@@ -3,7 +3,7 @@ import java.util.Arrays;
 public class Main {
     public static void main(String[] args) {
 
-        String text = "cat dog pasta october rust peter steele type o negative";
+        String text = "cat dog pasta october rust apple rain fast eating water autumn winter summer";
 
         String[] words = text.split(" ");
 
