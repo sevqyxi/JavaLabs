@@ -1,0 +1,58 @@
+Dec 19, 2026 12:46:01 AM task2.Main main
+INFO: Програму запущено
+Dec 19, 2026 12:46:18 AM task2.Main main
+FINE: Шлях до файлу: encrypted.txt
+Dec 19, 2026 12:46:18 AM task2.Main main
+INFO: Текст зашифровано та записано у файл
+Dec 19, 2026 12:46:18 AM task2.Main main
+INFO: Текст успішно розшифровано
+Dec 19, 2026 12:46:18 AM task2.Main main
+INFO: Роботу програми завершено
+Dec 19, 2026 12:46:34 AM task2.Main main
+INFO: Програму запущено
+Dec 19, 2026 12:46:39 AM task2.Main main
+WARNING: Ключ повинен містити один символ
+Dec 19, 2026 12:46:39 AM task2.Main main
+INFO: Роботу програми завершено
+Dec 19, 2026 12:46:57 AM task2.Main main
+INFO: Програму запущено
+Dec 19, 2026 12:47:08 AM task2.Main main
+FINE: Шлях до файлу: encrypted.txte
+Dec 19, 2026 12:47:08 AM task2.Main main
+INFO: Текст зашифровано та записано у файл
+Dec 19, 2026 12:47:08 AM task2.Main main
+INFO: Текст успішно розшифровано
+Dec 19, 2026 12:47:08 AM task2.Main main
+INFO: Роботу програми завершено
+Dec 19, 2026 12:47:12 AM task2.Main main
+INFO: Програму запущено
+Dec 19, 2026 12:47:31 AM task2.Main main
+FINE: Шлях до файлу: Lab1/encrypted.txt
+Dec 19, 2026 12:47:31 AM task2.Main main
+INFO: Текст зашифровано та записано у файл
+Dec 19, 2026 12:47:31 AM task2.Main main
+INFO: Текст успішно розшифровано
+Dec 19, 2026 12:47:31 AM task2.Main main
+INFO: Роботу програми завершено
+Dec 19, 2026 12:47:42 AM task2.Main main
+INFO: Програму запущено
+Dec 19, 2026 12:47:51 AM task2.Main main
+FINE: Шлях до файлу: ogjvap/encrypted.txt
+Dec 19, 2026 12:47:51 AM task2.Main main
+SEVERE: Помилка роботи з файлом: ogjvap/encrypted.txt (No such file or directory)
+Dec 19, 2026 12:47:51 AM task2.Main main
+INFO: Роботу програми завершено
+Dec 19, 2026 1:04:43 AM task3.Main main
+INFO: Програму запущено
+Dec 19, 2026 1:05:16 AM task3.Main processText
+FINE: Enter file path: encrypted.txt
+Dec 19, 2026 1:05:16 AM task3.Main processText
+INFO: Text encrypted and saved to file
+Dec 19, 2026 1:05:16 AM task3.Main processText
+INFO: Text successfully decrypted
+Dec 19, 2026 1:07:57 AM task3.Main processText
+FINE: Enter file path: encrypted.txt
+Dec 19, 2026 1:07:57 AM task3.Main processText
+INFO: Text encrypted and saved to file
+Dec 19, 2026 1:07:57 AM task3.Main processText
+INFO: Text successfully decrypted
