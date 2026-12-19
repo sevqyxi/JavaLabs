@@ -7,13 +7,9 @@ import java.util.Properties;
 
 public class Database {
 
-    public static Connection connect()
-            throws IOException, SQLException {
-
+    public static Connection connect() throws IOException, SQLException {
         Properties properties = new Properties();
-
-        try (InputStream input = Database.class
-                .getResourceAsStream("/db.properties")) {
+        try (InputStream input = Database.class.getResourceAsStream("/db.properties")) {
 
             if (input == null) {
                 throw new IOException("db.properties not found");
